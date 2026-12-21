@@ -1,3 +1,4 @@
+import random
 def dist2(p, q):
     total = 0
     for i in range(len(p)):
@@ -57,4 +58,36 @@ def kmeans(points, centres, max_iter = 100):
     J = cost(points, centres, labels)
     return labels, centres, J
     
+def random_centres(points, k , rng):
+    idx = rng.sample(range(len(points)), k)
+    return [list(points[i]) for i in idx]
+    
+def kmeans_pp_centres(points, k, rng):
+    first = rng.randrange(len(points))
+    centres = [list(points[first])]
+    while len(centres) < k:
+        d2 = []
+        for p in points:
+            best = dist2(p, centres[0])
+            for c in centres[1:]:
+                d = dist2(p, c)
+                if d < best:
+                    best = d
+            d2.append(best)
+        i = rng.choices(range(len(points)), weights= d2, k=1)[0]
+        centres.append(list(points[i]))
+    return centres
+    
+def kmeans_restarts(points, k, n_init = 10 ,seed=0, init = "pp"):
+    rng = random.Random(seed)
+    best = None
+    for r in range(n_init):
+        if init == "pp":
+            centres = kmeans_pp_centres(points, k, rng)
+        else:
+            centres = random_centres(points, k, rng)
+        labels, centres, J = kmeans(points, centres)
+        if best is None or J < best[2]:
+            best = (labels, centres, J)
+    return best
 
