@@ -1,0 +1,19 @@
+def center(points):
+    n = len(points)
+    d = len(points[0])
+    # Means calculation
+    means = [0] * d
+    centered = []
+    for r in points:
+        for c in range(d):
+            means[c] += r[c]
+    for c in range(d):
+        means[c] = means[c] / n
+    # Subtract the means from every row
+    for r in points:
+        new_row = []
+        for c in range(d):
+            new_row.append(r[c] - means[c])
+        centered.append(new_row)
+    return centered
+
