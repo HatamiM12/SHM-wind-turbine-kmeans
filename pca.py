@@ -32,3 +32,19 @@ def covariance(centered):
         cov.append(row)
     return cov
 
+def pca(points):
+    centered = center(points)
+    cov = covariance(centered)
+    values, vectors = np.linalg.eigh(cov)
+    order = np.argsort(values)[::-1]
+    sorted_values = values[order]
+    sorted_vectors = vectors[:, order]
+    Z = np.array(centered) @ sorted_vectors
+    return sorted_values, sorted_vectors, Z
+
+
+if __name__ == "__main__":
+    points = [[2, 0], [0, 2], [3, 3]]
+    values, vectors, Z = pca(points)
+    print(values)
+    print(Z)
