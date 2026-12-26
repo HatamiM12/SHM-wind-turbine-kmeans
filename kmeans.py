@@ -91,3 +91,29 @@ def kmeans_restarts(points, k, n_init = 10 ,seed=0, init = "pp"):
             best = (labels, centres, J)
     return best
 
+def standardise(rows):
+    n = len(rows)
+    d = len(rows[0])
+    #Means calculation
+    means = [0] * d
+    for r in rows:
+        for c in range(d):
+            means[c] += r[c]
+    for c in range(d):
+        means[c] = means[c] / n
+    #Standard deviation calculation
+    stds = [0] * d
+    for r in rows:
+        for c in range(d):
+            stds[c] += (r[c] - means[c]) ** 2
+    for c in range(d):
+        stds[c] = (stds[c] / n) ** 0.5
+    #z-score calculation
+    out = []
+    for r in rows:
+        new_row = []
+        for c in range(d):
+            new_row.append((r[c] - means[c]) / stds[c])
+        out.append(new_row)
+    return out
+
