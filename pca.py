@@ -32,9 +32,3 @@ def covariance(centered):
         cov.append(row)
     return cov
 
-points = [[2, 0], [0, 2], [3, 3]]
-print(covariance(center(points)))
-cov = covariance(center(points))
-values, vectors = np.linalg.eigh(cov)
-print(values)
-print(vectors)
