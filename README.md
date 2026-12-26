@@ -52,13 +52,25 @@ The ARI of the last row is low because 2 clusters are compared with 6 states.
 
 ### Choosing K
 
-![Elbow and silhouette](choose_k.png)
+![Elbow and silhouette](images/output.png)
 
 The silhouette score is clearly highest at K = 2 (0.38, against about 0.23 or less for K = 3 to 8). The elbow curve has no sharp bend.
 
+## PCA view of the features
+
+PCA was implemented in `pca.py` (NumPy is used for the eigen-decomposition) to view the 11 features in two dimensions. On the within-wind standardised data, its first two components match scikit-learn up to the sign of each axis.
+
+**Global standardisation** (PC1 + PC2 keep 71.2% of the variance): wind condition 3_3 stands apart.
+
+![PCA coloured by wind condition](images/pca_wind.png)
+
+**Within-wind standardisation** (69.5%): the cracked states (C1, C2) tend to shift along PC1, while healthy, bolt and added-mass states largely overlap. The separation is partial and is judged visually from the plot.
+
+![PCA coloured by state](images/pca_state.png)
+
 ## Verification
 
-With K = 3 on the per-wind standardised data:
+k-means with K = 3 on the per-wind standardised data:
 
 - Independent runs: J = 2856.47 (this code) and 2856.84 (scikit-learn `KMeans`).
 - scikit-learn started from this code's final centres gives the same J and identical assignments (ARI 1.0).
@@ -79,6 +91,8 @@ With K = 3 on the per-wind standardised data:
 | `kmeans.py` | k-means, K-means++ and restarts, standard library only |
 | `01_toy_kmeans.ipynb` | Building the algorithm step by step on toy data |
 | `02_shm_clustering.ipynb` | Experiments on the turbine data |
+| `pca.py` | PCA: centering, covariance, sorting and projection |
+| `03_pca_turbine.ipynb` | PCA plots of the turbine features |
 | `extract_features.py` | Feature extraction from the raw signals |
 | `data/features.csv` | 540 rows of features |
 
@@ -86,5 +100,6 @@ With K = 3 on the per-wind standardised data:
 
 ```bash
 pip install -r requirements.txt
-jupyter notebook 02_shm_clustering.ipynb
+jupyter notebook 02_shm_clustering.ipynb   # clustering
+jupyter notebook 03_pca_turbine.ipynb      # PCA
 ```
