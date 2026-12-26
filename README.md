@@ -52,7 +52,7 @@ The ARI of the last row is low because 2 clusters are compared with 6 states.
 
 ### Choosing K
 
-![Elbow and silhouette](images/output.png)
+![Elbow and silhouette](images/choose_k.png)
 
 The silhouette score is clearly highest at K = 2 (0.38, against about 0.23 or less for K = 3 to 8). The elbow curve has no sharp bend.
 
